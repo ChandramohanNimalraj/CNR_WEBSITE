@@ -1,0 +1,17 @@
+# Original source material - the website uses optimized copies in images/ and CV.pdf.
+# (Originals are large and phone photos can contain GPS location data.)
+ICATC 2026 KELANIYA/
+Kandy Conference 2026 (ICSBE 2026)/
+PULSE International Research Seminar 2026/
+graduation BSc _first class/
+my workshop/
+projects/
+updates/
+Academic CV - Chandramohan Nimalraj.pdf
+*.mp4
+# ...except the website's own video
+!videos/*.mp4
+
+# Reports contain personal ID details - never publish
+*.pdf
+!CV.pdf
