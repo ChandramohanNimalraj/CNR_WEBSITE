@@ -24,7 +24,7 @@
     (function () {
       try {
         var t = localStorage.getItem('theme');
-        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        if (!t) t = 'dark';
         document.documentElement.setAttribute('data-theme', t);
       } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
     })();
@@ -69,8 +69,15 @@
 
     <!-- ============ HOME / HERO ============ -->
     <section id="home" class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="glow g1"></span><span class="glow g2"></span>
+      </div>
       <div class="container hero-grid">
         <div class="hero-photo">
+          <span class="wave w1" aria-hidden="true"></span>
+          <span class="wave w2" aria-hidden="true"></span>
+          <span class="wave w3" aria-hidden="true"></span>
+          <span class="photo-ring" aria-hidden="true"></span>
           <img src="images/profile.jpg" alt="Portrait of Chandramohan Nimalraj" width="260" height="260"
                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           <div class="photo-fallback" aria-hidden="true">CN</div>
@@ -80,6 +87,10 @@
           <p class="eyebrow">Hello, I'm</p>
           <h1>Chandramohan Nimalraj</h1>
           <p class="hero-title">Visiting Lecturer &amp; Demonstrator, Faculty of Engineering<br>CINEC Campus, Malabe, Sri Lanka</p>
+          <p class="typed-line" aria-label="Research areas: Wireless Communication, Internet of Things, Embedded Systems, LoRa and GSM networks">
+            <span class="typed-prefix">I build</span>
+            <span id="typed" class="typed" data-words="low-power wireless links|IoT sensor networks|embedded systems|LoRa–GSM platforms|RF &amp; antenna solutions">low-power wireless links</span><span class="caret" aria-hidden="true"></span>
+          </p>
           <p class="hero-bio">
             I graduated with First Class Honours in Electronic &amp; Telecommunication Engineering, ranked
             <strong>1st of 145</strong> in my cohort, and now work as a Visiting Lecturer and Demonstrator at CINEC Campus. I am looking
@@ -100,17 +111,38 @@
               Download CV
             </a>
             <a class="btn btn-ghost" href="#contact">Get in touch</a>
+            <span class="hero-social">
+              <a href="mailto:chandramohannimalraj@gmail.com" aria-label="Email" title="Email">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/chandramohan-nimalraj-116a8030b" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+              </a>
+            </span>
           </div>
         </div>
       </div>
 
       <div class="container">
         <ul class="stats" aria-label="Highlights">
-          <li><strong>1<sup>st</sup> / 145</strong><span>Batch top: ranked 1st in cohort</span></li>
-          <li><strong>3.745</strong><span>CGPA (of 4.00)</span></li>
-          <li><strong>3</strong><span>Papers presented in 2026, 1 international</span></li>
-          <li><strong>5×</strong><span>Dean's List</span></li>
+          <li><strong><span data-count="1">1</span><sup>st</sup> / <span data-count="145">145</span></strong><span>Batch top: ranked 1st in cohort</span></li>
+          <li><strong><span data-count="3.745" data-decimals="3">3.745</span></strong><span>CGPA (of 4.00)</span></li>
+          <li><strong><span data-count="3">3</span></strong><span>Papers presented in 2026 (1 international)</span></li>
+          <li><strong><span data-count="5">5</span>×</strong><span>Dean's List</span></li>
         </ul>
+
+        <div class="affiliations">
+          <p>Studied, worked &amp; presented with</p>
+          <ul>
+            <li><img src="images/logos/cinec.png" alt="CINEC Campus" title="CINEC Campus"></li>
+            <li><img src="images/logos/exceltech.png" alt="ExcelTech" title="ExcelTech"></li>
+            <li><img src="images/logos/kelaniya.png" alt="University of Kelaniya (ICATC 2026)" title="University of Kelaniya · ICATC 2026"></li>
+            <li><img src="images/logos/icsbe.png" alt="ICSBE 2026" title="ICSBE 2026 · Kandy Conference"></li>
+            <li><img src="images/logos/ium.png" alt="Islamic University of Maldives (PULSE 2026)" title="Islamic University of Maldives · PULSE 2026"></li>
+            <li><img src="images/logos/iesl.png" alt="Institution of Engineers Sri Lanka" title="IESL"></li>
+            <li><img src="images/logos/ieee.svg" alt="IEEE" title="IEEE Student Branch"></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -150,6 +182,7 @@
         <h2 class="section-title">Education</h2>
         <div class="timeline">
           <article class="entry">
+            <img class="entry-logo" src="images/logos/cinec.png" alt="CINEC Campus">
             <div class="entry-head">
               <h3>BSc (Hons) in Engineering in Electronic &amp; Telecommunication Engineering</h3>
               <span class="date">2022 – 2026</span>
@@ -191,6 +224,7 @@
         <h2 class="section-title">Experience</h2>
         <div class="timeline">
           <article class="entry">
+            <img class="entry-logo" src="images/logos/cinec.png" alt="CINEC Campus">
             <div class="entry-head">
               <h3>Visiting Lecturer</h3>
               <span class="date">Dec 2026 – Present</span>
@@ -202,6 +236,7 @@
           </article>
 
           <article class="entry">
+            <img class="entry-logo" src="images/logos/cinec.png" alt="CINEC Campus">
             <div class="entry-head">
               <h3>Demonstrator (Teaching Assistant), Electronic &amp; Telecommunication Engineering</h3>
               <span class="date">Oct 2026 – Present</span>
@@ -216,6 +251,7 @@
           </article>
 
           <article class="entry">
+            <img class="entry-logo" src="images/logos/exceltech.png" alt="ExcelTech">
             <div class="entry-head">
               <h3>Hardware Engineering Intern (Industrial Training)</h3>
               <span class="date">Jul 2025 – Dec 2025</span>
@@ -237,6 +273,7 @@
           </article>
 
           <article class="entry">
+            <span class="entry-logo mono" aria-hidden="true">ACM</span>
             <div class="entry-head">
               <h3>Operations Coordinator</h3>
               <span class="date">Jan 2020 – Present</span>
@@ -257,27 +294,36 @@
         <h2 class="section-title">Publications</h2>
         <h3 class="subhead">Conference Papers</h3>
         <ol class="pubs">
-          <li>
+          <li class="pub">
+            <img class="pub-logo" src="images/logos/kelaniya.png" alt="University of Kelaniya · ICATC 2026">
+            <div class="pub-body">
             <span class="pub-authors"><u>C. Nimalraj</u> and M. W. P. Maduranga,</span>
             <span class="pub-title">“Design and Prototype of a Hybrid LoRa-GSM Communication System for Remote Beehive Weight Monitoring,”</span>
             <span class="pub-venue">International Conference on Advances in Technology and Computing (ICATC 2026), Faculty of Computing and Technology, University of Kelaniya, Sri Lanka, Dec. 2026.</span>
             <span class="pub-meta">Manuscript ID: #290 &middot; Accepted for publication</span>
+          </div>
           </li>
-          <li>
+          <li class="pub">
+            <img class="pub-logo" src="images/logos/icsbe.png" alt="ICSBE 2026">
+            <div class="pub-body">
             <span class="pub-authors"><u>C. Nimalraj</u> and M. W. P. Maduranga,</span>
             <span class="pub-title">“Design and Implementation of a Hybrid LoRa-GSM Communication System for Remote Beehive Monitoring,”</span>
             <span class="pub-venue">17th International Conference on Sustainable Built Environment (ICSBE 2026), Kandy, Sri Lanka, Dec. 11–13, 2026.</span>
             <span class="pub-meta">Paper ID: ICSBE26_412 &middot; Presented</span>
+          </div>
           </li>
         </ol>
 
         <h3 class="subhead spaced">International Presentations</h3>
         <ol class="pubs" start="3">
-          <li>
+          <li class="pub">
+            <img class="pub-logo" src="images/logos/ium.png" alt="Islamic University of Maldives · PULSE 2026">
+            <div class="pub-body">
             <span class="pub-authors"><u>C. Nimalraj</u>,</span>
             <span class="pub-title">“Design and Implementation of a Modular LoRa–GSM Communication Platform for Remote Monitoring Applications,”</span>
             <span class="pub-venue">PULSE International Research Seminar 2026, Islamic University of Maldives, Malé, Maldives, Nov. 28, 2026.</span>
             <span class="pub-meta">Research Presenter &middot; Fully funded international delegate &middot; <a href="#pulse-2026">See highlight ↓</a></span>
+          </div>
           </li>
         </ol>
       </div>
@@ -576,23 +622,23 @@
 
         <ul class="awards">
           <li>
-            <span class="award-icon" aria-hidden="true">★</span>
+            <img class="award-logo" src="images/logos/cinec.png" alt="CINEC Campus">
             <div><strong>Best Academic Achievement Medal</strong><span>1st in cohort, First Class Honours. CINEC Convocation 2026</span><a href="images/cert-best-academic.jpg" class="cert-link" data-gallery-single data-caption="Special Award for Best Academic Achievement, CINEC Convocation 2026"><img src="images/thumbs/cert-best-academic.jpg" alt="" hidden>View certificate →</a></div>
           </li>
           <li>
-            <span class="award-icon" aria-hidden="true">★</span>
+            <img class="award-logo" src="images/logos/cinec.png" alt="CINEC Campus">
             <div><strong>Best Dissertation Award</strong><span>Final-year research project (A+). CINEC Convocation 2026</span><a href="images/cert-best-dissertation.jpg" class="cert-link" data-gallery-single data-caption="Special Award for Best Dissertation, CINEC Convocation 2026"><img src="images/thumbs/cert-best-dissertation.jpg" alt="" hidden>View certificate →</a></div>
           </li>
           <li>
-            <span class="award-icon" aria-hidden="true">◆</span>
+            <img class="award-logo" src="images/logos/icsbe.png" alt="ICSBE 2026">
             <div><strong>Top 5 Finalist, InnoJet 3.0 Innovation Challenge</strong><span>Kandy Conference 2026</span></div>
           </li>
           <li>
-            <span class="award-icon" aria-hidden="true">◆</span>
+            <img class="award-logo" src="images/logos/iesl.png" alt="IESL">
             <div><strong>Selected Research Prototype Exhibitor</strong><span>IESL TECHNO 2026 National Engineering &amp; Technology Exhibition</span></div>
           </li>
           <li>
-            <span class="award-icon" aria-hidden="true">◆</span>
+            <img class="award-logo" src="images/logos/cinec.png" alt="CINEC Campus">
             <div><strong>Dean's List, five semesters</strong><span>Semesters 3, 5, 6, 7 &amp; 8. Faculty of Engineering, CINEC</span></div>
           </li>
         </ul>
