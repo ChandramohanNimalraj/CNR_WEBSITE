@@ -217,7 +217,7 @@
 
   // Scroll reveal for content blocks
   const targets = document.querySelectorAll(
-    '.section .section-title, .entry, .story-card, .pubs li, .card, .awards li, .intl-feature, ' +
+    '.section .section-title, .entry, .story-card, .pubs li, .card, .trophies li, .intl-feature, .about-lead, .about-collage, ' +
     '.skills > div, .certs .cert, .gallery .ph, .contact-list li, .subhead'
   );
 
@@ -249,4 +249,25 @@
     });
   }, { threshold: 0.6 });
   counters.forEach(function (c) { cio.observe(c); });
+})();
+
+// Floating back-to-top button + laurel "light up" on scroll
+(function () {
+  const fab = document.querySelector('.fab-top');
+  if (fab) {
+    const toggle = function () { fab.classList.toggle('show', window.scrollY > 700); };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+  }
+  const trophies = document.querySelectorAll('.trophy');
+  if (!('IntersectionObserver' in window)) {
+    trophies.forEach(function (t) { t.classList.add('lit'); });
+    return;
+  }
+  const lio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('lit'); lio.unobserve(e.target); }
+    });
+  }, { threshold: 0.35 });
+  trophies.forEach(function (t) { lio.observe(t); });
 })();
