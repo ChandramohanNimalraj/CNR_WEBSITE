@@ -1382,3 +1382,7 @@ body.no-scroll { overflow: hidden; }
 .story-card:hover .story-icon .road-taken { animation: road-draw .8s ease; }
 @keyframes road-draw { from { stroke-dashoffset: 14; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .story-card:hover .story-icon .road-taken { animation: none; } }
+
+/* ACM workshop badge (welding torch + sparks) */
+.entry-logo.acm-badge { padding: 0; overflow: hidden; }
+.entry-logo.acm-badge svg { width: 100%; height: 100%; display: block; }
