@@ -1356,3 +1356,16 @@ body.no-scroll { overflow: hidden; }
 }
 @media print { .fab-top { display: none; } .laurel { opacity: .9; transform: none; } }
 .contact-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Awards grid: 2 featured + 4 regular cards */
+.trophies { grid-template-columns: repeat(12, 1fr); }
+.trophy { grid-column: span 3; }
+.trophy.featured { grid-column: span 6; }
+.trophy:has(.tier.intl) { --tier: #9a8cff; --tier-ink: #120b33; }
+@media (max-width: 900px) {
+  .trophies { grid-template-columns: repeat(2, 1fr); }
+  .trophy, .trophy.featured { grid-column: span 1; }
+}
+@media (max-width: 560px) {
+  .trophies { grid-template-columns: 1fr; }
+}
