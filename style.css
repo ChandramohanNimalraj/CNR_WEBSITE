@@ -1369,3 +1369,16 @@ body.no-scroll { overflow: hidden; }
 @media (max-width: 560px) {
   .trophies { grid-template-columns: 1fr; }
 }
+
+/* Story card: "turning point" icon */
+.story-icon {
+  width: 50px; height: 50px;
+  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--accent) 30%, transparent), color-mix(in srgb, var(--accent) 10%, transparent));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 40%, transparent), 0 0 22px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.story-icon svg { width: 30px; height: 30px; stroke-width: 2.1; }
+.story-icon .road-not-taken { opacity: .5; stroke-dasharray: 2 2.4; }
+.story-icon .road-taken { stroke-dasharray: 14; stroke-dashoffset: 0; transition: stroke-dashoffset .6s ease; }
+.story-card:hover .story-icon .road-taken { animation: road-draw .8s ease; }
+@keyframes road-draw { from { stroke-dashoffset: 14; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .story-card:hover .story-icon .road-taken { animation: none; } }
